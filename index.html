@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Já tô com saudade ❤️</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins&family=Pacifico&family=Dancing+Script:wght@700&family=Lobster&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins, sans-serif;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .painel {
+            width: 300px;
+            background: #111;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .painel h2 {
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 8px;
+        }
+
+        .preview {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 450px;
+            height: 450px;
+        }
+
+        #caixa {
+            width: 330px;
+            height: 330px;
+            background: #1b1b1b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            transition: .4s;
+        }
+
+        #mensagem {
+            font-size: 40px;
+            font-family: Poppins;
+            transition: .4s;
+        }
+
+        .coracao {
+            clip-path: path("M150 280 C20 180 0 80 80 40 C130 20 170 50 165 95 C160 50 220 20 270 40 C350 80 330 180 200 280 Z");
+        }
+
+        .circulo {
+            border-radius: 50%;
+        }
+
+        .retangulo {
+            border-radius: 20px;
+        }
+
+        .glow {
+            text-shadow: 0 0 10px currentColor,
+                0 0 20px currentColor,
+                0 0 40px currentColor;
+        }
+
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #ff4d6d;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #ff2e57;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="painel">
+
+            <h2>❤️ Personalize</h2>
+
+            <label>Mensagem</label>
+            <input id="texto" value="Já tô com saudade, eu te amooo ❤️">
+
+            <label>Fonte</label>
+            <select id="fonte">
+                <option>Poppins</option>
+                <option>Pacifico</option>
+                <option>Dancing Script</option>
+                <option>Lobster</option>
+            </select>
+
+            <label>Tamanho</label>
+            <input type="range" min="20" max="90" value="40" id="tam">
+
+            <label>Cor da frase</label>
+            <input type="color" id="cor" value="#ffffff">
+
+            <label>Cor do fundo</label>
+            <input type="color" id="bg" value="#000000">
+
+            <label>Formato</label>
+            <select id="forma">
+                <option value="retangulo">Retângulo</option>
+                <option value="circulo">Círculo</option>
+                <option value="coracao">Coração</option>
+            </select>
+
+            <label>
+                <input type="checkbox" id="glow">
+                Glow
+            </label>
+
+            <button onclick="salvar()">
+                Salvar
+            </button>
+
+        </div>
+
+        <div class="preview">
+
+            <div id="caixa" class="retangulo">
+
+                <p id="mensagem">
+                    Já tô com saudade, eu te amooo ❤️
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const texto = document.getElementById("texto");
+        const fonte = document.getElementById("fonte");
+        const tam = document.getElementById("tam");
+        const cor = document.getElementById("cor");
+        const bg = document.getElementById("bg");
+        const forma = document.getElementById("forma");
+        const glow = document.getElementById("glow");
+
+        const msg = document.getElementById("mensagem");
+        const caixa = document.getElementById("caixa");
+
+        function atualizar() {
+
+            msg.innerHTML = texto.value;
+
+            msg.style.fontFamily = fonte.value;
+
+            msg.style.fontSize = tam.value + "px";
+
+            msg.style.color = cor.value;
+
+            document.body.style.background = bg.value;
+
+            caixa.className = forma.value;
+
+            if (glow.checked) {
+
+                msg.classList.add("glow");
+
+            } else {
+
+                msg.classList.remove("glow");
+
+            }
+
+        }
+
+        texto.oninput = atualizar;
+        fonte.onchange = atualizar;
+        tam.oninput = atualizar;
+        cor.oninput = atualizar;
+        bg.oninput = atualizar;
+        forma.onchange = atualizar;
+        glow.onchange = atualizar;
+
+        function salvar() {
+
+            const dados = {
+                texto: texto.value,
+                fonte: fonte.value,
+                tam: tam.value,
+                cor: cor.value,
+                bg: bg.value,
+                forma: forma.value,
+                glow: glow.checked
+            };
+
+            localStorage.setItem("amor", JSON.stringify(dados));
+
+            alert("Configuração salva ❤️");
+
+        }
+
+        const salvo = JSON.parse(localStorage.getItem("amor"));
+
+        if (salvo) {
+
+            texto.value = salvo.texto;
+            fonte.value = salvo.fonte;
+            tam.value = salvo.tam;
+            cor.value = salvo.cor;
+            bg.value = salvo.bg;
+            forma.value = salvo.forma;
+            glow.checked = salvo.glow;
+
+        }
+
+        atualizar();
+
+    </script>
+
+</body>
+
+</html>
